@@ -1,0 +1,26 @@
+{
+  "overview": "A Netflix-style movie streaming and download platform where users can browse, search, and watch movies or multi-episode series via embedded players. Includes a secure admin dashboard for full content management and an API pricing section for developer access.",
+  "features": [
+    "Home page with hero banner and trending movies",
+    "Browse and search with category/type filters",
+    "Movie detail page with embedded video player",
+    "Multi-episode series with smooth inline episode switching",
+    "Secure admin dashboard for content management",
+    "Dynamic movie upload form (single and series)",
+    "Static ad placeholder zones (5 zones)",
+    "API pricing section with contact link",
+    "Dark and light mode support",
+    "Fully responsive layout"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "streaming",
+    "movies",
+    "series",
+    "admin",
+    "video",
+    "netflix-style",
+    "download"
+  ],
+  "last_updated": "2026-04-15T19:54:36.827Z"
+}

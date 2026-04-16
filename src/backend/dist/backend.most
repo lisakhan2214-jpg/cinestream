@@ -1,0 +1,57 @@
+// Version: 1.0.0
+type ApiKey__361829784 =
+  {
+    allowedDomains : [Text];
+    createdAt : Timestamp__786105699;
+    var isActive : Bool;
+    key : Text;
+    ownerName : Text;
+    var requestCount : Nat;
+    requestLimit : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Episode__461031211 =
+  {downloadLink : Text; embedLink : Text; episodeNumber : Nat; title : Text};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MovieId__1070997442 = MovieId__68181804;
+type MovieId__68181804 = Nat;
+type MovieType__758726744 = {#series; #single};
+type Movie__413274324 =
+  {
+    categories : [Text];
+    createdAt : Timestamp__786105699;
+    description : Text;
+    downloadLink : ?Text;
+    embedLink : ?Text;
+    episodes : [Episode__461031211];
+    id : MovieId__1070997442;
+    movieType : MovieType__758726744;
+    slug : Text;
+    thumbnailUrl : Text;
+    title : Text;
+    trending : Bool
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+type Timestamp__786105699 = Timestamp__301639476;
+actor {
+  stable apiKeys :
+    {
+      var root : Node__46230540<Text, ApiKey__361829784>;
+      var size : Nat__490723111
+    };
+  stable movies :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Movie__413274324]];
+      var elementIndex : Nat__490723111
+    };
+  stable state :
+    {var adminPrincipal : Principal; var nextMovieId : MovieId__1070997442}
+};

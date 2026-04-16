@@ -1,0 +1,102 @@
+type Timestamp = int;
+type MovieType = 
+ variant {
+   series;
+   single;
+ };
+type MovieSortOrder = 
+ variant {
+   newest;
+   trending;
+ };
+type MovieId = nat;
+type Movie = 
+ record {
+   categories: vec text;
+   createdAt: Timestamp;
+   description: text;
+   downloadLink: opt text;
+   embedLink: opt text;
+   episodes: vec Episode;
+   id: MovieId;
+   movieType: MovieType;
+   slug: text;
+   thumbnailUrl: text;
+   title: text;
+   trending: bool;
+ };
+type ListMoviesFilter = 
+ record {
+   category: opt text;
+   movieType: opt MovieType;
+   sort: opt MovieSortOrder;
+ };
+type HttpResponse = 
+ record {
+   body: blob;
+   headers: vec HeaderField;
+   status_code: nat16;
+ };
+type HttpRequest = 
+ record {
+   body: blob;
+   headers: vec HeaderField;
+   method: text;
+   url: text;
+ };
+type HeaderField = 
+ record {
+   text;
+   text;
+ };
+type Episode = 
+ record {
+   downloadLink: text;
+   embedLink: text;
+   episodeNumber: nat;
+   title: text;
+ };
+type CreateMovieArgs = 
+ record {
+   categories: vec text;
+   description: text;
+   downloadLink: opt text;
+   embedLink: opt text;
+   episodes: vec Episode;
+   movieType: MovieType;
+   slug: text;
+   thumbnailUrl: text;
+   title: text;
+   trending: bool;
+ };
+type CreateApiKeyArgs = 
+ record {
+   allowedDomains: vec text;
+   ownerName: text;
+   requestLimit: nat;
+ };
+type ApiKeyInfo = 
+ record {
+   allowedDomains: vec text;
+   createdAt: Timestamp;
+   isActive: bool;
+   key: text;
+   ownerName: text;
+   requestCount: nat;
+   requestLimit: nat;
+ };
+service : {
+  createApiKey: (args: CreateApiKeyArgs) -> (ApiKeyInfo);
+  createMovie: (args: CreateMovieArgs) -> (Movie);
+  deleteMovie: (id: MovieId) -> (bool);
+  getAdminPrincipal: () -> (principal) query;
+  getApiKeyInfo: (key: text) -> (opt ApiKeyInfo);
+  getMovie: (slug: text) -> (opt Movie) query;
+  http_request: (request: HttpRequest) -> (HttpResponse) query;
+  listMovies: (filter: ListMoviesFilter) -> (vec Movie) query;
+  revokeApiKey: (key: text) -> (bool);
+  searchMovies: (term: text) -> (vec Movie) query;
+  setAdmin: (newAdmin: principal) -> ();
+  updateMovie: (id: MovieId, args: CreateMovieArgs) -> (bool);
+  validateApiKey: (key: text) -> (bool);
+}
